@@ -478,7 +478,7 @@
                                 <i data-feather="user" class="icon-dual icon-xs mr-2"></i>
                                 <span>My Account</span>
                             </a>
-                            <a href="my-account.html" class="dropdown-item notify-item">
+                            <a href="leave-ot.html" class="dropdown-item notify-item">
                                 <i class="uil uil-calendar-alt mr-2 text-muted"></i>
                                 <span>Leave & OT</span>
                             </a>
@@ -1697,7 +1697,10 @@
                                                 <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 border-bottom">
                                                     <ul class="nav nav-tabs nav-bordered card-header-tabs m-0 border-0" id="statusTabs">
                                                         <li class="nav-item">
-                                                            <a href="#" class="nav-link active font-weight-bold" data-filter="">All <span class="badge badge-soft-primary ml-1">6</span></a>
+                                                            <a href="#" class="nav-link active font-weight-bold" data-filter="">All <span class="badge badge-soft-primary ml-1">7</span></a>
+                                                        </li>
+                                                        <li class="nav-item">
+                                                            <a href="#" class="nav-link font-weight-bold" data-filter="Draft">Draft <span class="badge badge-soft-secondary ml-1">1</span></a>
                                                         </li>
                                                         <li class="nav-item">
                                                             <a href="#" class="nav-link font-weight-bold" data-filter="Pending">Pending Approval <span class="badge badge-soft-warning ml-1">1</span></a>
@@ -1706,10 +1709,14 @@
                                                             <a href="#" class="nav-link font-weight-bold" data-filter="Approved">Approved <span class="badge badge-soft-success ml-1">3</span></a>
                                                         </li>
                                                         <li class="nav-item">
+                                                            <a href="#" class="nav-link font-weight-bold" data-filter="Top-up Requested">Top-up Requeted</a>
+                                                        </li>
+                                                        <li class="nav-item">
                                                             <a href="#" class="nav-link font-weight-bold" data-filter="Reimbursed">Reimbursed <span class="badge badge-soft-info ml-1">2</span></a>
                                                         </li>
                                                     </ul>
                                                     <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                                                        <button class="btn btn-sm btn-outline-primary border font-weight-bold mr-2" onclick="requestTopup()"><i class="uil uil-arrow-up mr-1"></i> Request Topup</button>
                                                         <button class="btn btn-sm btn-light border text-primary font-weight-bold mr-2" onclick="bulkReimburse()"><i class="uil uil-sync mr-1"></i> Reimburse Selected</button>
                                                     </div>
                                                 </div>
@@ -1731,6 +1738,30 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody>
+                                                            <tr>
+                                                                <td><input type="checkbox" class="rowchk"></td>
+                                                                <td>27 Nov 2023</td>
+                                                                <td class="font-weight-bold text-primary">77733</td>
+                                                                <td>Office stationery purchase</td>
+                                                                <td>Tim</td>
+                                                                <td>
+                                                                    <div class="d-flex flex-column">
+                                                                        <span class="badge badge-soft-secondary badge-pill">Draft</span>
+                                                                        <small class="text-muted">Receipt required</small>
+                                                                    </div>
+                                                                </td>
+                                                                <td class="text-right font-weight-bold text-danger">45.00</td>
+                                                                <td class="text-center text-muted"><i class="uil uil-minus"></i><small class="d-block">No receipt</small></td>
+                                                                <td class="text-center">
+                                                                    <div class="dropdown">
+                                                                        <button class="btn btn-outline-primary btn-sm btn-rounded dropdown-toggle pl-1 pt-1 pb-1 pr-1 ml-1" type="button" data-toggle="dropdown"><i class="icon"><span data-feather="chevron-down"></span></i></button>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <button class="dropdown-item"><i class="uil uil-eye mr-2"></i> View</button>
+                                                                            <button class="dropdown-item"><i class="uil uil-edit-alt mr-2"></i> Edit</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
                                                             <tr>
                                                                 <td><input type="checkbox" class="rowchk"></td>
                                                                 <td>26 Nov 2023</td>
@@ -2250,7 +2281,7 @@
         </div>
         <div class="shreyu-modal-footer">
             <button class="btn btn-light btn-rounded" onclick="closeModal('expenseModal')">Cancel</button>
-            <button class="btn btn-primary btn-rounded" onclick="saveExpense()">Submit for Approval</button>
+            <button class="btn btn-primary btn-rounded" onclick="saveExpense()">Save Expense</button>
         </div>
     </div>
 </div>
@@ -2273,6 +2304,11 @@
             <div class="form-group">
                 <label class="font-weight-bold" style="font-size: 0.825rem;">Top Up No.</label>
                 <input class="form-control form-control-sm bg-light" value="TU77733" readonly>
+            </div>
+            <div class="form-group">
+                <label class="font-weight-bold" style="font-size: 0.825rem;">Request Batch ID</label>
+                <input id="topupRequestBatchId" class="form-control form-control-sm" placeholder="Enter the batch ID being funded">
+                <small class="form-text text-muted">Use the batch ID shown on the expenses included in this cash top-up.</small>
             </div>
             <div class="form-group">
                 <label class="font-weight-bold" style="font-size: 0.825rem;">Amount <span class="text-danger">*</span></label>
@@ -2592,13 +2628,13 @@
     }
 
     function approve(btn) {
-        const cell = table.cell($(btn).closest('td').prev().prev());
+        const cell = table.cell($(btn).closest('tr').find('td').eq(5));
         cell.data('<div class="d-flex flex-column"><span class="badge badge-soft-success badge-pill">Approved</span><small class="text-muted">Just now · by Nik</small></div>').draw();
         toast('Expense approved');
     }
 
     function reimburseOne(btn) {
-        const cell = table.cell($(btn).closest('td').prev().prev());
+        const cell = table.cell($(btn).closest('tr').find('td').eq(5));
         cell.data('<div class="d-flex flex-column"><span class="badge badge-soft-info badge-pill">Reimbursed</span><small class="text-muted">Just now · RIM' + Math.floor(1000 + Math.random() * 9000) + '</small></div>').draw();
         toast('Marked as reimbursed');
     }
@@ -2616,6 +2652,37 @@
         toast(checked.length + ' expense(s) reimbursed');
     }
 
+    function requestTopup() {
+        const selectedRows = $('.rowchk:checked').map(function() {
+            return $(this).closest('tr');
+        });
+
+        if (!selectedRows.length) {
+            toast('Select approved expenses to request a top-up');
+            return;
+        }
+
+        const approvedRows = selectedRows.filter(function() {
+            return $(this).find('td').eq(5).text().includes('Approved');
+        });
+
+        if (approvedRows.length !== selectedRows.length) {
+            toast('Only approved expenses can be included in a top-up request');
+            return;
+        }
+
+        const batchId = 'TR' + Date.now().toString().slice(-6);
+        approvedRows.each(function() {
+            const row = $(this);
+            const statusCell = table.cell(row.find('td').eq(5));
+            statusCell.data('<div class="d-flex flex-column"><span class="badge badge-soft-warning badge-pill">Top-up Requested</span><small class="text-muted">Batch ' + batchId + '</small></div>');
+            row.find('.rowchk').prop('checked', false);
+        });
+
+        table.draw();
+        toast('Top-up request ' + batchId + ' created for ' + approvedRows.length + ' expense(s)');
+    }
+
     function checkCap() {
         const val = parseFloat($('#expAmt').val() || 0);
         if (val > 200) {
@@ -2631,9 +2698,10 @@
     }
 
     function saveTopup() {
+        const requestBatchId = $('#topupRequestBatchId').val().trim();
         closeModal('topupModal');
         $('#lowAlert').fadeOut();
-        toast('Top up recorded');
+        toast(requestBatchId ? 'Top up recorded for batch ' + requestBatchId : 'Top up recorded');
     }
 
     function toast(msg) {

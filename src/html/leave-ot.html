@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Polopolomi</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta content="" name="description" />
+        <meta content="Coderthemes" name="author" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+        <!-- plugin css -->
+        <link href="assets/libs/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/datatables/select.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet" />
+        <link href="assets/libs/select2/select2.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/multiselect/multi-select.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/bootstrap-colorpicker/bootstrap-colorpicker.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.css" rel="stylesheet" type="text/css" />
+
+        <!-- App css -->
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    </head>
+
+    <body>
+
+        <!-- Begin page -->
+        <div id="wrapper">
+        
+            @@include('./partials/topbar.html')
+        
+            @@include('./partials/left-sidebar.html')
+        
+            <!-- ============================================================== -->
+            <!-- Start Page Content here -->
+            <!-- ============================================================== -->
+        
+            <div class="content-page">
+                <div class="content">
+        
+                    <!-- Start Content-->
+                    <div class="container-fluid">
+                        <div id="leave-ot-app">
+                            <div class="main-leave leave-ot">
+  <div class="page">
+
+    <!-- Page tab switcher -->
+    <div class="page-tabs">
+      <div class="ptab active" id="ptab-leave" onclick="showPage('leave')">
+        <i class="ti ti-calendar-off"></i>Apply Leave
+      </div>
+      <div class="ptab" id="ptab-ot" onclick="showPage('ot')">
+        <i class="ti ti-clock-bolt"></i>Apply Overtime
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         LEAVE PAGE
+    ══════════════════════════════════════ -->
+    <div class="pview active" id="pview-leave">
+
+      <!-- Balance stats -->
+      <div class="stat-grid">
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-calendar" style="color:var(--blue)"></i>Annual leave</div>
+          <div class="sc-val">12</div>
+          <div class="sc-sub">12 days remaining</div>
+          <div class="sc-bar"><div class="sc-fill" style="width:100%;background:var(--blue)"></div></div>
+        </div>
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-heart-rate" style="color:var(--green)"></i>Medical leave</div>
+          <div class="sc-val">14</div>
+          <div class="sc-sub">14 days remaining</div>
+          <div class="sc-bar"><div class="sc-fill" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-bolt" style="color:var(--amber)"></i>Emergency leave</div>
+          <div class="sc-val">3</div>
+          <div class="sc-sub">3 days remaining</div>
+          <div class="sc-bar"><div class="sc-fill" style="width:100%;background:var(--amber)"></div></div>
+        </div>
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-calendar-check" style="color:#e24b4a"></i>Days taken</div>
+          <div class="sc-val" style="color:#e24b4a" id="l-taken-val">0</div>
+          <div class="sc-sub">This year</div>
+          <div class="sc-bar"><div class="sc-fill" id="l-taken-bar" style="width:0%;background:#e24b4a"></div></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Form -->
+        <div class="card">
+          <div class="ch">
+            <div class="ch-left"><i class="ti ti-file-plus"></i><span class="ch-title">New application</span></div>
+          </div>
+          <div class="cb">
+            <div class="fg">
+              <label class="fl">Leave type <span class="req">*</span></label>
+              <select class="fs" id="l-type" onchange="syncLeaveType()">
+                <option value="">Select leave type</option>
+                <option value="annual">Annual Leave</option>
+                <option value="medical">Medical Leave</option>
+                <option value="emergency">Emergency Leave</option>
+                <option value="unpaid">Unpaid Leave</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="fl">Leave period <span class="req">*</span></label>
+              <div class="date-row">
+                <div>
+                  <div class="sub-label">From</div>
+                  <input class="fi" type="date" id="l-from" onchange="calcLeaveDays()">
+                </div>
+                <div class="dsep"><i class="ti ti-arrow-narrow-right"></i></div>
+                <div>
+                  <div class="sub-label">To</div>
+                  <input class="fi" type="date" id="l-to" onchange="calcLeaveDays()">
+                </div>
+              </div>
+            </div>
+            <div id="l-pill" style="display:none;margin-bottom:14px">
+              <span class="pill pill-blue"><i class="ti ti-clock"></i><span id="l-pill-txt">0 working days</span></span>
+            </div>
+            <div class="fg">
+              <label class="fl">Reason <span class="req">*</span></label>
+              <textarea class="fta" placeholder="Briefly describe your reason for leave..."></textarea>
+            </div>
+            <div class="fg">
+              <label class="fl">Supporting document</label>
+              <label class="upload-area" for="l-file">
+                <i class="ti ti-cloud-upload"></i>
+                <div class="upl-text"><span>Click to upload</span> or drag and drop</div>
+                <div class="upl-text" style="font-size:11px">PDF, JPG, PNG up to 5MB</div>
+                <input type="file" id="l-file" style="display:none" accept=".pdf,.jpg,.png">
+              </label>
+            </div>
+            <div class="fa">
+              <button class="btn-s" type="button">Cancel</button>
+              <button class="btn-p" type="button"><i class="ti ti-send"></i>Submit for approval</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leave type picker -->
+        <div class="card">
+          <div class="ch"><div class="ch-left"><i class="ti ti-list"></i><span class="ch-title">Leave types &amp; balance</span></div></div>
+          <div class="cb">
+            <div class="lt-list">
+              <div class="lt-item sel" id="lti-annual" onclick="pickLeave('annual')">
+                <div class="lt-left">
+                  <div class="lico ic-b"><i class="ti ti-calendar"></i></div>
+                  <div><div class="lt-name">Annual Leave</div><div class="lt-bal">12 days remaining</div></div>
+                </div>
+                <div class="lt-days" style="background:var(--blue-l);color:var(--blue)">12</div>
+              </div>
+              <div class="lt-item" id="lti-medical" onclick="pickLeave('medical')">
+                <div class="lt-left">
+                  <div class="lico ic-g"><i class="ti ti-heart-rate"></i></div>
+                  <div><div class="lt-name">Medical Leave</div><div class="lt-bal">14 days remaining</div></div>
+                </div>
+                <div class="lt-days" style="background:var(--green-l);color:var(--green)">14</div>
+              </div>
+              <div class="lt-item" id="lti-emergency" onclick="pickLeave('emergency')">
+                <div class="lt-left">
+                  <div class="lico ic-a"><i class="ti ti-bolt"></i></div>
+                  <div><div class="lt-name">Emergency Leave</div><div class="lt-bal">3 days remaining</div></div>
+                </div>
+                <div class="lt-days" style="background:var(--amber-l);color:var(--amber)">3</div>
+              </div>
+              <div class="lt-item" id="lti-unpaid" onclick="pickLeave('unpaid')">
+                <div class="lt-left">
+                  <div class="lico ic-r"><i class="ti ti-minus-circle"></i></div>
+                  <div><div class="lt-name">Unpaid Leave</div><div class="lt-bal">No limit</div></div>
+                </div>
+                <div class="lt-days" style="background:var(--red-l);color:var(--red)">∞</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <div class="ch">
+          <div class="ch-left"><i class="ti ti-history"></i><span class="ch-title">Leave history</span></div>
+          <div class="hsearch"><i class="ti ti-search"></i><input type="text" placeholder="Search..." oninput="filterLeave(this.value)"></div>
+        </div>
+        <div class="hist-wrap">
+          <table class="ht" id="l-hist">
+            <thead>
+              <tr>
+                <th>#</th><th>Type</th><th>From</th><th>To</th><th>Days</th>
+                <th>Reason</th><th>Document</th><th>Status</th><th>Approved by</th>
+              </tr>
+            </thead>
+            <tbody id="l-tbody">
+              <tr>
+                <td style="color:var(--tx2)">001</td>
+                <td><span class="tbadge t-annual"><i class="ti ti-calendar" style="font-size:11px"></i>Annual</span></td>
+                <td>01 Jan 2025</td><td>03 Jan 2025</td>
+                <td><strong>3</strong></td>
+                <td style="color:var(--tx2)">Family trip</td>
+                <td><i class="ti ti-paperclip" style="font-size:14px;color:var(--tx2)"></i></td>
+                <td><span class="sbadge s-approved"><i class="ti ti-check" style="font-size:10px"></i>Approved</span></td>
+                <td style="color:var(--tx2)">Manager</td>
+              </tr>
+              <tr>
+                <td style="color:var(--tx2)">002</td>
+                <td><span class="tbadge t-medical"><i class="ti ti-heart-rate" style="font-size:11px"></i>Medical</span></td>
+                <td>15 Feb 2025</td><td>15 Feb 2025</td>
+                <td><strong>1</strong></td>
+                <td style="color:var(--tx2)">Flu</td>
+                <td><i class="ti ti-paperclip" style="font-size:14px;color:var(--tx2)"></i></td>
+                <td><span class="sbadge s-approved"><i class="ti ti-check" style="font-size:10px"></i>Approved</span></td>
+                <td style="color:var(--tx2)">Manager</td>
+              </tr>
+              <tr>
+                <td style="color:var(--tx2)">003</td>
+                <td><span class="tbadge t-emergency"><i class="ti ti-bolt" style="font-size:11px"></i>Emergency</span></td>
+                <td>10 Mar 2025</td><td>11 Mar 2025</td>
+                <td><strong>2</strong></td>
+                <td style="color:var(--tx2)">Family matter</td>
+                <td><span style="font-size:12px;color:var(--tx2)">—</span></td>
+                <td><span class="sbadge s-pending"><i class="ti ti-clock" style="font-size:10px"></i>Pending</span></td>
+                <td style="color:var(--tx2)">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div class="perpage">Rows per page <select><option>10</option><option>25</option><option>50</option></select></div>
+          <div class="pg-info">1–3 of 3</div>
+          <div class="pg-btn disabled"><i class="ti ti-chevrons-left"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevron-left"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevron-right"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevrons-right"></i></div>
+        </div>
+      </div>
+    </div><!-- /pview-leave -->
+
+
+    <!-- ══════════════════════════════════════
+         OVERTIME PAGE
+    ══════════════════════════════════════ -->
+    <div class="pview" id="pview-ot">
+
+      <!-- OT stats -->
+      <div class="stat-grid three">
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-clock" style="color:var(--orange)"></i>OT hours this month</div>
+          <div class="sc-val" style="color:var(--orange)" id="ot-hours-val">0</div>
+          <div class="sc-sub">Calculated from claims</div>
+          <div class="sc-bar"><div class="sc-fill" id="ot-hours-bar" style="width:0%;background:var(--orange)"></div></div>
+        </div>
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-check-circle" style="color:var(--green)"></i>Approved claims</div>
+          <div class="sc-val" style="color:var(--green)">2</div>
+          <div class="sc-sub">This year</div>
+          <div class="sc-bar"><div class="sc-fill" style="width:66%;background:var(--green)"></div></div>
+        </div>
+        <div class="sc">
+          <div class="sc-label"><i class="ti ti-clock-pause" style="color:var(--amber)"></i>Pending approval</div>
+          <div class="sc-val" style="color:var(--amber)">1</div>
+          <div class="sc-sub">Awaiting review</div>
+          <div class="sc-bar"><div class="sc-fill" style="width:33%;background:var(--amber)"></div></div>
+        </div>
+      </div>
+
+      <div class="two-col-ot">
+        <!-- OT Form -->
+        <div class="card">
+          <div class="ch">
+            <div class="ch-left"><i class="ti ti-file-plus" style="color:#c2410c"></i><span class="ch-title">New overtime claim</span></div>
+          </div>
+          <div class="cb">
+            <div class="fg">
+              <label class="fl">Overtime type <span class="req">*</span></label>
+              <select class="fs" id="ot-type" onchange="syncOtType()">
+                <option value="">Select overtime type</option>
+                <option value="weekday">Weekday OT</option>
+                <option value="weekend">Weekend OT</option>
+                <option value="public">Public Holiday OT</option>
+              </select>
+            </div>
+
+            <div class="grid2" style="margin-bottom:16px">
+              <div>
+                <label class="fl">Start date &amp; time <span class="req">*</span></label>
+                <input class="fi" type="datetime-local" id="ot-start" onchange="calcOtHours()">
+              </div>
+              <div>
+                <label class="fl">End date &amp; time <span class="req">*</span></label>
+                <input class="fi" type="datetime-local" id="ot-end" onchange="calcOtHours()">
+              </div>
+            </div>
+
+            <div id="ot-pill" style="display:none;margin-bottom:14px">
+              <span class="pill pill-amber"><i class="ti ti-clock-bolt"></i><span id="ot-pill-txt">0 hours</span></span>
+            </div>
+
+            <div class="fg">
+              <label class="fl">Number of hours <span class="req">*</span></label>
+              <input class="fi" type="text" id="ot-hrs" placeholder="Auto-calculated or enter manually">
+            </div>
+
+            <div class="fg" style="margin-bottom:0">
+              <label class="fl">Explanation of overtime <span class="req">*</span></label>
+              <textarea class="fta" placeholder="Describe the reason and tasks performed during overtime..."></textarea>
+            </div>
+            <div class="fa">
+              <button class="btn-s" type="button">Cancel</button>
+              <button class="btn-p amber" type="button"><i class="ti ti-send"></i>Submit for approval</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OT type picker + summary -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="ch"><div class="ch-left"><i class="ti ti-clock" style="color:#c2410c"></i><span class="ch-title">OT types &amp; rates</span></div></div>
+            <div class="cb">
+              <div class="ot-list">
+                <div class="ot-item sel" id="oti-weekday" onclick="pickOt('weekday')">
+                  <div class="ot-ico ic-o"><i class="ti ti-briefcase"></i></div>
+                  <div>
+                    <div class="ot-item-name">Weekday OT</div>
+                    <div class="ot-item-desc">Mon – Fri outside hours</div>
+                  </div>
+                  <div class="ot-rate">1.5×</div>
+                </div>
+                <div class="ot-item" id="oti-weekend" onclick="pickOt('weekend')">
+                  <div class="ot-ico ic-o"><i class="ti ti-calendar-week"></i></div>
+                  <div>
+                    <div class="ot-item-name">Weekend OT</div>
+                    <div class="ot-item-desc">Saturday &amp; Sunday</div>
+                  </div>
+                  <div class="ot-rate">2.0×</div>
+                </div>
+                <div class="ot-item" id="oti-public" onclick="pickOt('public')">
+                  <div class="ot-ico ic-o"><i class="ti ti-flag"></i></div>
+                  <div>
+                    <div class="ot-item-name">Public Holiday OT</div>
+                    <div class="ot-item-desc">Gazetted holidays</div>
+                  </div>
+                  <div class="ot-rate">3.0×</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ch"><div class="ch-left"><i class="ti ti-calculator" style="color:#c2410c"></i><span class="ch-title">Summary</span></div></div>
+            <div class="cb" style="padding:16px">
+              <div class="summary-panel" style="margin-bottom:0">
+                <div class="sp-row"><span class="sp-label"><i class="ti ti-clock"></i>Duration</span><span class="sp-val" id="s-dur">—</span></div>
+                <div class="sp-divider"></div>
+                <div class="sp-row"><span class="sp-label"><i class="ti ti-multiplier-1x"></i>OT rate</span><span class="sp-val" id="s-rate">—</span></div>
+                <div class="sp-divider"></div>
+                <div class="sp-row"><span class="sp-label"><i class="ti ti-cash"></i>Est. OT pay</span><span class="sp-val" id="s-pay" style="color:var(--orange)">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OT History -->
+      <div class="card">
+        <div class="ch">
+          <div class="ch-left"><i class="ti ti-history" style="color:#c2410c"></i><span class="ch-title">Overtime history</span></div>
+          <div class="hsearch"><i class="ti ti-search"></i><input type="text" placeholder="Search..." oninput="filterOt(this.value)"></div>
+        </div>
+        <div class="hist-wrap">
+          <table class="ht">
+            <thead>
+              <tr>
+                <th>#</th><th>OT Type</th><th>Start</th><th>End</th>
+                <th>Hours</th><th>Explanation</th><th>Status</th><th>Approved / Rejected by</th>
+              </tr>
+            </thead>
+            <tbody id="ot-tbody">
+              <tr>
+                <td style="color:var(--tx2)">001</td>
+                <td><span class="tbadge t-ot"><i class="ti ti-briefcase" style="font-size:11px"></i>Weekday</span></td>
+                <td>01 Apr 2025, 19:00</td><td>01 Apr 2025, 22:00</td>
+                <td><strong>3</strong></td>
+                <td style="color:var(--tx2);max-width:140px;overflow:hidden;text-overflow:ellipsis">Month-end closing</td>
+                <td><span class="sbadge s-approved"><i class="ti ti-check" style="font-size:10px"></i>Approved</span></td>
+                <td style="color:var(--tx2)">Manager / 02 Apr</td>
+              </tr>
+              <tr>
+                <td style="color:var(--tx2)">002</td>
+                <td><span class="tbadge t-wkd"><i class="ti ti-calendar-week" style="font-size:11px"></i>Weekend</span></td>
+                <td>12 Apr 2025, 09:00</td><td>12 Apr 2025, 14:00</td>
+                <td><strong>5</strong></td>
+                <td style="color:var(--tx2);max-width:140px;overflow:hidden;text-overflow:ellipsis">Site inspection</td>
+                <td><span class="sbadge s-approved"><i class="ti ti-check" style="font-size:10px"></i>Approved</span></td>
+                <td style="color:var(--tx2)">Manager / 13 Apr</td>
+              </tr>
+              <tr>
+                <td style="color:var(--tx2)">003</td>
+                <td><span class="tbadge t-ot"><i class="ti ti-briefcase" style="font-size:11px"></i>Weekday</span></td>
+                <td>14 May 2025, 18:30</td><td>14 May 2025, 21:30</td>
+                <td><strong>3</strong></td>
+                <td style="color:var(--tx2);max-width:140px;overflow:hidden;text-overflow:ellipsis">Urgent report</td>
+                <td><span class="sbadge s-pending"><i class="ti ti-clock" style="font-size:10px"></i>Pending</span></td>
+                <td style="color:var(--tx2)">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <div class="perpage">Rows per page <select><option>10</option><option>25</option><option>50</option></select></div>
+          <div class="pg-info">1–3 of 3</div>
+          <div class="pg-btn disabled"><i class="ti ti-chevrons-left"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevron-left"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevron-right"></i></div>
+          <div class="pg-btn disabled"><i class="ti ti-chevrons-right"></i></div>
+        </div>
+      </div>
+    </div><!-- /pview-ot -->
+
+  </div><!-- /page -->
+                            </div>
+                        </div>
+                        <!-- end row-->
+                    </div> <!-- container-fluid -->
+        
+                </div> <!-- content -->
+        
+                @@include('./partials/footer.html')
+        
+            </div>
+        
+            <!-- ============================================================== -->
+            <!-- End Page content -->
+            <!-- ============================================================== -->
+        
+        </div>
+        <!-- END wrapper -->
+
+        @@include('./partials/right-sidebar.html')
+
+        <!-- Vendor js -->
+        <script src="assets/js/vendor.min.js"></script>
+
+        <!-- Plugins Js -->
+        <script src="assets/libs/bootstrap-tagsinput/bootstrap-tagsinput.min.js"></script>
+        <script src="assets/libs/select2/select2.min.js"></script>
+        <script src="assets/libs/multiselect/jquery.multi-select.js"></script>
+        <script src="assets/libs/flatpickr/flatpickr.min.js"></script>
+        <script src="assets/libs/bootstrap-colorpicker/bootstrap-colorpicker.min.js"></script>
+        <script src="assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+        <!-- Init js-->
+        <script src="assets/js/pages/form-advanced.init.js"></script>
+
+        <!-- datatable js -->
+        <script src="assets/libs/datatables/jquery.dataTables.min.js"></script>
+        <script src="assets/libs/datatables/dataTables.bootstrap4.min.js"></script>
+        <script src="assets/libs/datatables/dataTables.responsive.min.js"></script>
+        <script src="assets/libs/datatables/responsive.bootstrap4.min.js"></script>
+        
+        <script src="assets/libs/datatables/dataTables.buttons.min.js"></script>
+        <script src="assets/libs/datatables/buttons.bootstrap4.min.js"></script>
+        <script src="assets/libs/datatables/buttons.html5.min.js"></script>
+        <script src="assets/libs/datatables/buttons.flash.min.js"></script>
+        <script src="assets/libs/datatables/buttons.print.min.js"></script>
+
+        <script src="assets/libs/datatables/dataTables.keyTable.min.js"></script>
+        <script src="assets/libs/datatables/dataTables.select.min.js"></script>
+
+        <!-- Datatables init -->
+        <script src="assets/js/pages/datatables.init.js"></script>
+
+        <script>
+/* ── Page tab switch ── */
+  function showPage(p) {
+    ['leave','ot'].forEach(function(k) {
+      document.getElementById('ptab-'+k).classList.toggle('active', k===p);
+      document.getElementById('pview-'+k).classList.toggle('active', k===p);
+    });
+  }
+
+  /* ── Leave: working-day calc ── */
+  function calcLeaveDays() {
+    var f=document.getElementById('l-from').value, t=document.getElementById('l-to').value;
+    if(f && t) {
+      var d1=new Date(f), d2=new Date(t), n=0, c=new Date(d1);
+      while(c<=d2){var dw=c.getDay(); if(dw!==0&&dw!==6)n++; c.setDate(c.getDate()+1);}
+      document.getElementById('l-pill-txt').textContent = n+' working day'+(n!==1?'s':'');
+      document.getElementById('l-pill').style.display = 'block';
+    }
+  }
+
+  /* Leave type sync dropdown ↔ card */
+  function pickLeave(v) {
+    ['annual','medical','emergency','unpaid'].forEach(function(k){document.getElementById('lti-'+k).classList.remove('sel');});
+    document.getElementById('lti-'+v).classList.add('sel');
+    document.getElementById('l-type').value = v;
+  }
+  function syncLeaveType() {
+    var v=document.getElementById('l-type').value;
+    ['annual','medical','emergency','unpaid'].forEach(function(k){document.getElementById('lti-'+k).classList.remove('sel');});
+    if(v) document.getElementById('lti-'+v).classList.add('sel');
+  }
+
+  /* Leave history filter */
+  function filterLeave(q) {
+    q=q.toLowerCase();
+    document.querySelectorAll('#l-tbody tr').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+  }
+
+  /* ── OT: hour calc ── */
+  var OT_RATES = {weekday:1.5, weekend:2.0, public:3.0};
+  var HOURLY = 999.99 / 26 / 8; // approx hourly from basic salary
+
+  function calcOtHours() {
+    var s=document.getElementById('ot-start').value, e=document.getElementById('ot-end').value;
+    if(s && e) {
+      var ms=new Date(e)-new Date(s), hrs=ms/3600000;
+      if(hrs>0) {
+        var h=parseFloat(hrs.toFixed(2));
+        document.getElementById('ot-hrs').value = h;
+        document.getElementById('ot-pill-txt').textContent = h+' hour'+(h!==1?'s':'');
+        document.getElementById('ot-pill').style.display='block';
+        document.getElementById('s-dur').textContent = h+' hrs';
+        updateOtSummary(h);
+      }
+    }
+  }
+  function updateOtSummary(h) {
+    var type=document.getElementById('ot-type').value||'weekday';
+    var rate=OT_RATES[type]||1.5;
+    var pay=(h*HOURLY*rate).toFixed(2);
+    document.getElementById('s-rate').textContent = rate+'×';
+    document.getElementById('s-pay').textContent = 'MYR '+parseFloat(pay).toLocaleString('en-MY',{minimumFractionDigits:2});
+  }
+
+  /* OT type sync dropdown ↔ card */
+  function pickOt(v) {
+    ['weekday','weekend','public'].forEach(function(k){document.getElementById('oti-'+k).classList.remove('sel');});
+    document.getElementById('oti-'+v).classList.add('sel');
+    document.getElementById('ot-type').value=v;
+    var h=parseFloat(document.getElementById('ot-hrs').value)||0;
+    if(h) updateOtSummary(h);
+    var rateMap={weekday:'1.5×',weekend:'2.0×',public:'3.0×'};
+    document.getElementById('s-rate').textContent=rateMap[v]||'—';
+  }
+  function syncOtType() {
+    var v=document.getElementById('ot-type').value;
+    ['weekday','weekend','public'].forEach(function(k){document.getElementById('oti-'+k).classList.remove('sel');});
+    if(v) { document.getElementById('oti-'+v).classList.add('sel'); }
+    var h=parseFloat(document.getElementById('ot-hrs').value)||0;
+    if(h) updateOtSummary(h);
+  }
+
+  /* OT history filter */
+  function filterOt(q) {
+    q=q.toLowerCase();
+    document.querySelectorAll('#ot-tbody tr').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+  }
+
+  /* Sidebar nav highlight */
+  document.querySelectorAll('.ni').forEach(function(el){
+    el.addEventListener('click',function(){document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});el.classList.add('active');});
+  });
+        </script>
+
+        <!-- App js -->
+        <script src="assets/js/app.min.js"></script>
+
+    </body>
+</html>
